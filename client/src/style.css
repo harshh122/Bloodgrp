@@ -1,0 +1,115 @@
+:root {
+  /* LIGHT THEME (Optional) */
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #ffffff;
+  --border: #e5e4e7;
+  --accent: #aa3bff;
+
+  /* DARK THEME - Updated to match your React Hex codes */
+  --dark-bg: #0f1620; 
+  --dark-card: #1e293b;
+  --dark-text: #ecf0f1;
+  --dark-text-muted: #bdc3c7;
+  --dark-border: rgba(255, 255, 255, 0.1);
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font: 18px/145% var(--sans);
+  color-scheme: light dark;
+}
+
+/* 1. THE NUCLEAR RESET - This kills the white gaps */
+html, body, #root {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  background-color: var(--dark-bg) !important; /* Forces dark even while loading */
+  overflow-x: hidden; /* Prevents side-scrolling gaps */
+}
+
+/* 2. DARK MODE OVERRIDES */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: var(--dark-text);
+    --text-h: #ffffff;
+    --bg: var(--dark-bg);
+    --border: var(--dark-border);
+  }
+}
+
+/* 3. FIX: Main Application Container */
+#app {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+/* 4. MATERIAL UI OVERRIDE (If MUI adds a container) */
+.MuiContainer-root {
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+/* 5. TYPOGRAPHY UPDATES */
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  color: var(--text-h);
+  margin-top: 0;
+}
+
+/* 6. LAYOUT COMPONENTS */
+#center {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  width: 100%;
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  background: var(--bg);
+}
+
+#next-steps > div {
+  flex: 1;
+  padding: 32px;
+}
+
+/* 7. SCROLLBAR STYLING (To match your dark theme) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Global Fix for Ticks and spacers */
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+}
+
+.ticks::before, .ticks::after {
+  content: '';
+  position: absolute;
+  top: -4.5px;
+  border: 5px solid transparent;
+}
